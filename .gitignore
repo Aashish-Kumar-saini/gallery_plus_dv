@@ -26,11 +26,16 @@ migrate_working_dir/
 Thumbs.db
 Desktop.ini
 
-# Environment & Secrets
+# Environment, Secrets & Firebase configs
 .env
 .env.*
 **/google-services.json
 **/GoogleService-Info.plist
+**/firebase_options.dart
+firebase.json
+.firebaserc
+.firebase/
+**/*firebase-adminsdk*.json
 
 # Flutter/Dart/Pub related
 **/doc/api/

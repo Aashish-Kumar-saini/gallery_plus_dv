@@ -1,4 +1,4 @@
-package com.example.gallery_hunter_plus
+package com.solutiondev.gallery
 
 import android.app.WallpaperManager
 import android.graphics.BitmapFactory
@@ -9,7 +9,7 @@ import io.flutter.plugin.common.MethodChannel
 import java.io.File
 
 class MainActivity : FlutterFragmentActivity() {
-    private val wallpaperChannel = "com.example.gallery_hunter_plus/wallpaper"
+    private val wallpaperChannel = "com.solutiondev.gallery/wallpaper"
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)

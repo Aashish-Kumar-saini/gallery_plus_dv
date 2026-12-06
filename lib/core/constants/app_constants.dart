@@ -1,7 +1,7 @@
 /// Application-wide constants for channels, storage keys, and media formats.
 abstract final class AppConstants {
   static const String appName = 'Gallery plus DV';
-  static const String wallpaperChannel = 'com.example.gallery_hunter_plus/wallpaper';
+  static const String wallpaperChannel = 'com.solutiondev.gallery/wallpaper';
 
   // SharedPreferences keys
   static const String prefThemeMode = 'theme_mode';

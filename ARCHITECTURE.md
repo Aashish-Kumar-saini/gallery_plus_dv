@@ -227,7 +227,7 @@ lib/
 ### 5.2 `build.gradle.kts` & `MainActivity.kt`
 - `minSdk = 24` (required by modern `photo_manager`, `local_auth`, and Firebase SDKs), `compileSdk` & `targetSdk` set to Flutter's latest Android SDK (`35`/`36`).
 - `MainActivity` extends `FlutterFragmentActivity` so `local_auth` biometric dialogs attach properly to the Android FragmentManager.
-- Native `MethodChannel("com.example.gallery_hunter_plus/wallpaper")` in `MainActivity.kt` uses `android.app.WallpaperManager` with `FLAG_SYSTEM`, `FLAG_LOCK`, or `FLAG_SYSTEM | FLAG_LOCK`.
+- Native `MethodChannel("com.solutiondev.gallery/wallpaper")` in `MainActivity.kt` uses `android.app.WallpaperManager` with `FLAG_SYSTEM`, `FLAG_LOCK`, or `FLAG_SYSTEM | FLAG_LOCK`.
 
 ---
 
