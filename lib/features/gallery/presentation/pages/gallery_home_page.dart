@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/ads/ad_config.dart';
+import '../../../../core/ads/configurable_banner_ad.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/services/permission_service.dart';
 import '../../../../core/utils/responsive_layout.dart';
@@ -136,28 +138,37 @@ class GalleryHomePage extends StatelessWidget {
             ),
           ),
           bottomNavigationBar: state is GalleryLoaded
-              ? NavigationBar(
-                  selectedIndex:
-                      state.viewMode == GalleryViewMode.timeline ? 0 : 1,
-                  onDestinationSelected: (idx) {
-                    context.read<GalleryBloc>().add(
-                          SwitchGalleryViewMode(
-                            idx == 0
-                                ? GalleryViewMode.timeline
-                                : GalleryViewMode.albums,
-                          ),
-                        );
-                  },
-                  destinations: const [
-                    NavigationDestination(
-                      icon: Icon(Icons.photo_library_outlined),
-                      selectedIcon: Icon(Icons.photo_library),
-                      label: 'Timeline',
-                    ),
-                    NavigationDestination(
-                      icon: Icon(Icons.folder_outlined),
-                      selectedIcon: Icon(Icons.folder),
-                      label: 'Albums',
+              ? Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (!isSelectionMode)
+                      const ConfigurableBannerAd(
+                        placementId: AdPlacements.galleryHomeBanner,
+                      ),
+                    NavigationBar(
+                      selectedIndex:
+                          state.viewMode == GalleryViewMode.timeline ? 0 : 1,
+                      onDestinationSelected: (idx) {
+                        context.read<GalleryBloc>().add(
+                              SwitchGalleryViewMode(
+                                idx == 0
+                                    ? GalleryViewMode.timeline
+                                    : GalleryViewMode.albums,
+                              ),
+                            );
+                      },
+                      destinations: const [
+                        NavigationDestination(
+                          icon: Icon(Icons.photo_library_outlined),
+                          selectedIcon: Icon(Icons.photo_library),
+                          label: 'Timeline',
+                        ),
+                        NavigationDestination(
+                          icon: Icon(Icons.folder_outlined),
+                          selectedIcon: Icon(Icons.folder),
+                          label: 'Albums',
+                        ),
+                      ],
                     ),
                   ],
                 )
@@ -183,7 +194,8 @@ class GalleryHomePage extends StatelessWidget {
     final gridColumns = ResponsiveLayout.mediaGridColumns(screenWidth);
 
     final slivers = <Widget>[];
-    for (final section in state.timelineSections) {
+    for (var i = 0; i < state.timelineSections.length; i++) {
+      final section = state.timelineSections[i];
       slivers.add(
         SliverToBoxAdapter(
           child: Padding(
@@ -246,6 +258,16 @@ class GalleryHomePage extends StatelessWidget {
           ),
         ),
       );
+      if (i == 0 && state.timelineSections.length > 1) {
+        slivers.add(
+          const SliverToBoxAdapter(
+            child: ConfigurableBannerAd(
+              placementId: AdPlacements.galleryHomeInline,
+              padding: EdgeInsets.symmetric(vertical: 12),
+            ),
+          ),
+        );
+      }
     }
 
     slivers.add(const SliverToBoxAdapter(child: SizedBox(height: 24)));

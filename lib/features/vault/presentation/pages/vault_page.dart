@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/ads/ad_config.dart';
+import '../../../../core/ads/configurable_banner_ad.dart';
 import '../../../../core/utils/responsive_layout.dart';
 import '../../../gallery/presentation/bloc/gallery_bloc.dart';
 import '../../../gallery/presentation/bloc/gallery_event.dart';
@@ -112,6 +114,13 @@ class VaultPage extends StatelessWidget {
                     );
                   },
                 ),
+          bottomNavigationBar: state.items.isNotEmpty
+              ? const SafeArea(
+                  child: ConfigurableBannerAd(
+                    placementId: AdPlacements.vaultBanner,
+                  ),
+                )
+              : null,
         );
       },
     );

@@ -4,6 +4,8 @@ import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/ads/ad_config.dart';
+import '../../../../core/ads/ad_config_service.dart';
 import '../../../../core/constants/color_filters.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../domain/entities/celebration_effect.dart';
@@ -88,7 +90,14 @@ class _ImageEditorPageState extends State<ImageEditorPage> {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('Edited image saved to Gallery!')),
             );
-            Navigator.of(context).pop(true);
+            sl<AdConfigService>().showInterstitialIfEnabled(
+              placementId: AdPlacements.editorSaveInterstitial,
+              onCompleted: () {
+                if (context.mounted) {
+                  Navigator.of(context).pop(true);
+                }
+              },
+            );
           } else if (state.errorMessage != null) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(state.errorMessage!)),

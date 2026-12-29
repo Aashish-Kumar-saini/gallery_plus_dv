@@ -18,6 +18,7 @@ import '../../features/vault/data/datasources/vault_local_datasource.dart';
 import '../../features/vault/data/repositories/vault_repository_impl.dart';
 import '../../features/vault/domain/repositories/vault_repository.dart';
 import '../../features/vault/presentation/bloc/vault_bloc.dart';
+import '../ads/ad_config_service.dart';
 import '../services/analytics_service.dart';
 import '../services/crashlytics_service.dart';
 import '../services/permission_service.dart';
@@ -38,6 +39,12 @@ Future<void> initDependencies({required bool isFirebaseAvailable}) async {
   sl.registerLazySingleton<AnalyticsService>(
     () => AnalyticsService(isFirebaseAvailable: isFirebaseAvailable),
   );
+  final adConfigService = AdConfigService(
+    isFirebaseAvailable: isFirebaseAvailable,
+    analytics: sl<AnalyticsService>(),
+  );
+  await adConfigService.initialize();
+  sl.registerSingleton<AdConfigService>(adConfigService);
   sl.registerLazySingleton<CrashlyticsService>(
     () => CrashlyticsService(isFirebaseAvailable: isFirebaseAvailable),
   );

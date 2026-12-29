@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../../core/ads/ad_config.dart';
+import '../../../../core/ads/configurable_banner_ad.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/utils/responsive_layout.dart';
 import '../../domain/entities/media_album.dart';
@@ -102,6 +104,11 @@ class _AlbumDetailPageState extends State<AlbumDetailPage> {
             },
           );
         },
+      ),
+      bottomNavigationBar: const SafeArea(
+        child: ConfigurableBannerAd(
+          placementId: AdPlacements.albumDetailBanner,
+        ),
       ),
     );
   }

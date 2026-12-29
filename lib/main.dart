@@ -18,6 +18,7 @@ Future<void> main() async {
 
   await initDependencies(isFirebaseAvailable: isFirebaseAvailable);
 
+
   final crashlytics = sl<CrashlyticsService>();
   FlutterError.onError = (FlutterErrorDetails details) {
     crashlytics.recordFlutterFatalError(details);

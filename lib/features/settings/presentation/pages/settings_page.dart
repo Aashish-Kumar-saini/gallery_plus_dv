@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/ads/ad_config.dart';
+import '../../../../core/ads/configurable_banner_ad.dart';
 import '../../../../core/utils/responsive_layout.dart';
 import '../../../gallery/domain/entities/media_item.dart';
 import '../../../gallery/presentation/bloc/gallery_bloc.dart';
@@ -162,6 +164,10 @@ class SettingsPage extends StatelessWidget {
                     context.read<ThemeCubit>().setAppLockEnabled(enabled);
                   },
                 ),
+              ),
+              const SizedBox(height: 24),
+              const ConfigurableBannerAd(
+                placementId: AdPlacements.settingsBanner,
               ),
             ],
             ),

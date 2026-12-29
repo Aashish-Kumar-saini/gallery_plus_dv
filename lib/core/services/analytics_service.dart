@@ -94,4 +94,101 @@ class AnalyticsService {
       parameters: {'mode': mode},
     );
   }
+
+  Future<void> logAdRequested({
+    required String screen,
+    required String placementId,
+    required String adType,
+    required String adFormat,
+  }) {
+    return logEvent(
+      name: 'ad_requested',
+      parameters: {
+        'screen': screen,
+        'placement_id': placementId,
+        'ad_type': adType,
+        'ad_format': adFormat,
+      },
+    );
+  }
+
+  Future<void> logAdLoaded({
+    required String screen,
+    required String placementId,
+    required String adType,
+    required String adFormat,
+    required String adUnitId,
+  }) {
+    return logEvent(
+      name: 'ad_loaded',
+      parameters: {
+        'screen': screen,
+        'placement_id': placementId,
+        'ad_type': adType,
+        'ad_format': adFormat,
+        'ad_unit_id': adUnitId.length > 100
+            ? adUnitId.substring(0, 100)
+            : adUnitId,
+      },
+    );
+  }
+
+  Future<void> logAdFailed({
+    required String screen,
+    required String placementId,
+    required String adType,
+    required String adFormat,
+    required int errorCode,
+    required String errorMessage,
+  }) {
+    return logEvent(
+      name: 'ad_failed',
+      parameters: {
+        'screen': screen,
+        'placement_id': placementId,
+        'ad_type': adType,
+        'ad_format': adFormat,
+        'error_code': errorCode,
+        'error_message': errorMessage.length > 100
+            ? errorMessage.substring(0, 100)
+            : errorMessage,
+      },
+    );
+  }
+
+  Future<void> logAdImpression({
+    required String screen,
+    required String placementId,
+    required String adType,
+    required String adFormat,
+  }) {
+    return logEvent(
+      name: 'ad_impression',
+      parameters: {
+        'screen': screen,
+        'placement_id': placementId,
+        'ad_type': adType,
+        'ad_format': adFormat,
+      },
+    );
+  }
+
+  Future<void> logAdInteraction({
+    required String screen,
+    required String placementId,
+    required String adType,
+    required String adFormat,
+    required String interaction,
+  }) {
+    return logEvent(
+      name: 'ad_interaction',
+      parameters: {
+        'screen': screen,
+        'placement_id': placementId,
+        'ad_type': adType,
+        'ad_format': adFormat,
+        'interaction': interaction,
+      },
+    );
+  }
 }

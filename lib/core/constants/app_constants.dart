@@ -17,6 +17,14 @@ abstract final class AppConstants {
   static const String vaultDirName = 'hidden_vault';
   static const String vaultIndexFileName = 'vault_index.json';
 
+  // Ads configuration (set to false for production ads from `ad_configs`)
+  static const bool useTestAds = false;
+  static const String adConfigsCollection = 'ad_configs';
+  static const String adConfigsTestCollection = 'ad_configs_test';
+
+  static String get activeAdConfigsCollection =>
+      useTestAds ? adConfigsTestCollection : adConfigsCollection;
+
   static const Set<String> supportedImageExtensions = {
     'jpg',
     'jpeg',

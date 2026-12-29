@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/ads/ad_config.dart';
+import '../../../../core/ads/ad_config_service.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../domain/entities/media_item.dart';
 import '../bloc/slideshow_cubit.dart';
@@ -35,7 +37,20 @@ class _SlideshowView extends StatelessWidget {
       builder: (context, state) {
         final item = state.currentItem;
         if (item == null) {
-          return Scaffold(
+          return PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, _) {
+            if (didPop) return;
+            sl<AdConfigService>().showInterstitialIfEnabled(
+              placementId: AdPlacements.slideshowExitInterstitial,
+              onCompleted: () {
+                if (context.mounted) {
+                  Navigator.of(context).pop();
+                }
+              },
+            );
+          },
+          child: Scaffold(
             backgroundColor: Colors.black,
             appBar: AppBar(
               backgroundColor: Colors.black,
@@ -47,10 +62,23 @@ class _SlideshowView extends StatelessWidget {
                 style: TextStyle(color: Colors.white),
               ),
             ),
-          );
+          ));
         }
 
-        return Scaffold(
+        return PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, _) {
+            if (didPop) return;
+            sl<AdConfigService>().showInterstitialIfEnabled(
+              placementId: AdPlacements.slideshowExitInterstitial,
+              onCompleted: () {
+                if (context.mounted) {
+                  Navigator.of(context).pop();
+                }
+              },
+            );
+          },
+          child: Scaffold(
           backgroundColor: Colors.black,
           appBar: AppBar(
             backgroundColor: Colors.black54,
@@ -128,6 +156,7 @@ class _SlideshowView extends StatelessWidget {
               ),
             ],
           ),
+        ),
         );
       },
     );
